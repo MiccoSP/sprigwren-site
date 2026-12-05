@@ -19,12 +19,13 @@
 }
 
 :root {
-  --paper: #f6f7f2;
+  --paper: #ebe6da;
+  --card: #f3efe6;
   --ink: #1e2b25;
   --muted: #55635b;
   --sprig: #3f7a3a;
   --wren: #8a5a3b;
-  --mist: #dde6df;
+  --mist: #d8d1c1;
   --sage: #4e6b4f;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Public Sans", system-ui, sans-serif;
@@ -106,7 +107,7 @@ a:hover { text-decoration-thickness: 2px; }
 .features li { padding-left: 1.1rem; border-left: 3px solid var(--sage); }
 .features strong { display: block; font: 700 1.1rem/1.3 var(--display); margin-bottom: 0.15rem; }
 
-.contact { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--mist); border-radius: 0.9rem; background: #fff; }
+.contact { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--mist); border-radius: 0.9rem; background: var(--card); }
 .contact p { margin: 0.2rem 0; }
 .contact a { font-weight: 600; }
 

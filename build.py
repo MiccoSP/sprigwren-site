@@ -16,6 +16,17 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#ebe6da">
+<meta property="og:site_name" content="Sprigwren">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://sprigwren.com/{url_path}">
+<meta property="og:image" content="https://sprigwren.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sprigwren: a small brown wren on a green sprig, with the words Small apps, made with care.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 </head>
@@ -53,7 +64,8 @@ for src in sorted((ROOT / "pages").glob("*.html")):
     title, desc, out = m.groups()
     body = text[m.end():]
     current = ' aria-current="page"' if out == "hook-and-moss/index.html" else ""
-    page = HEAD.format(title=title, desc=desc, app_current=current) + body + FOOT
+    url_path = out.removesuffix("index.html")
+    page = HEAD.format(title=title, desc=desc, app_current=current, url_path=url_path) + body + FOOT
     dest = ROOT / out
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(page, encoding="utf8")
