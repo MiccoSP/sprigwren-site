@@ -1,0 +1,137 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/publicsans-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/publicsans-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f7f2;
+  --ink: #1e2b25;
+  --muted: #55635b;
+  --sprig: #3f7a3a;
+  --wren: #8a5a3b;
+  --mist: #dde6df;
+  --sage: #4e6b4f;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, sans-serif;
+  --measure: 38rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+}
+
+a { color: var(--sprig); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--sprig); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+/* Header */
+.site-head { padding-block: 1.4rem; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font: 700 1.3rem/1 var(--display); letter-spacing: -0.01em; }
+.brand svg { width: 2.1rem; height: 2.1rem; }
+.site-nav { display: flex; gap: 1.4rem; font-size: 0.98rem; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
+
+/* Home hero: the wren is the one bold element */
+.hero { padding-block: clamp(2rem, 6vw, 5rem) clamp(2.5rem, 7vw, 6rem); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.hero h1 {
+  margin: 0 0 1.25rem;
+  font: 750 clamp(2.6rem, 6.2vw, 5.1rem)/0.98 var(--display);
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+}
+.hero p { margin: 0; max-width: 30rem; font-size: 1.15rem; color: var(--muted); }
+.wren-art { width: 100%; height: auto; max-width: 30rem; justify-self: end; }
+
+/* Sections */
+.section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--mist); }
+.section h2 { margin: 0 0 1.5rem; font: 700 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--display); letter-spacing: -0.02em; }
+
+/* App feature on the home page */
+.app-row { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2rem; align-items: start; max-width: 52rem; }
+.app-icon { width: 7.5rem; height: 7.5rem; border-radius: 1.7rem; display: block; }
+.app-row h3 { margin: 0.2rem 0 0.4rem; font: 700 1.6rem/1.15 var(--display); letter-spacing: -0.015em; }
+.app-row p { margin: 0 0 0.9rem; max-width: var(--measure); }
+.status { display: inline-block; margin-bottom: 0.9rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--mist); color: var(--ink); font-size: 0.9rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+
+.belief { max-width: var(--measure); }
+.belief p { margin: 0 0 1rem; }
+
+/* Long-form pages (app page, privacy, support) */
+.page { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem); }
+.page .wrap { max-width: 44rem; }
+.page h1 { margin: 0 0 0.6rem; font: 750 clamp(2.2rem, 5vw, 3.4rem)/1.02 var(--display); letter-spacing: -0.03em; }
+.page h2 { margin: 2.4rem 0 0.6rem; font: 700 1.4rem/1.2 var(--display); letter-spacing: -0.01em; }
+.page h3 { margin: 1.6rem 0 0.3rem; font: 700 1.1rem/1.3 var(--display); }
+.page p, .page li { max-width: var(--measure); }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
+.small { font-size: 0.92rem; color: var(--muted); }
+.crumb { margin: 0 0 1.5rem; font-size: 0.95rem; }
+
+.app-head { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.2rem; }
+.app-head .app-icon { width: 6rem; height: 6rem; border-radius: 1.4rem; }
+.app-head h1 { margin: 0; }
+
+.features { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.4rem; }
+.features li { padding-left: 1.1rem; border-left: 3px solid var(--sage); }
+.features strong { display: block; font: 700 1.1rem/1.3 var(--display); margin-bottom: 0.15rem; }
+
+.contact { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--mist); border-radius: 0.9rem; background: #fff; }
+.contact p { margin: 0.2rem 0; }
+.contact a { font-weight: 600; }
+
+/* Footer */
+.site-foot { border-top: 1px solid var(--mist); padding-block: 2rem 2.5rem; font-size: 0.93rem; color: var(--muted); }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+.site-foot a { color: var(--muted); }
+
+/* The one page-load moment: the sprig grows, then the wren lands */
+@media (prefers-reduced-motion: no-preference) {
+  .wren-art .stem { stroke-dasharray: 520; stroke-dashoffset: 520; animation: grow 0.9s ease-out 0.1s forwards; }
+  .wren-art .leaf { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.35s ease-out forwards; }
+  .wren-art .l1 { animation-delay: 0.45s; }
+  .wren-art .l2 { animation-delay: 0.6s; }
+  .wren-art .l3 { animation-delay: 0.75s; }
+  .wren-art .l4 { animation-delay: 0.9s; }
+  .wren-art .bird { opacity: 0; animation: land 0.55s cubic-bezier(.2,.8,.3,1.2) 1s forwards; }
+}
+@keyframes grow { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes land { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .wren-art { justify-self: start; max-width: 20rem; order: -1; }
+  .app-row { grid-template-columns: 1fr; }
+  .app-icon { width: 6rem; height: 6rem; border-radius: 1.4rem; }
+}
